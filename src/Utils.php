@@ -1,25 +1,28 @@
 <?php
+
 if (!function_exists('debug')) {
-    function debug($variavel, $stop = true)
+    function debug($variavel, bool $stop = true): void
     {
-        echo "\r\n\r\n";
-        $debug = debug_backtrace();
+        echo PHP_EOL . PHP_EOL;
+        $debug = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1);
         $trace = array_shift($debug);
         $file = $trace['file'];
         $line = $trace['line'];
-        echo $lineInfo = sprintf('%s (line %s) -> %s', $file, $line, tempo_execucao());
+        echo sprintf('%s (line %s) -> %s', $file, $line, tempo_execucao());
 
-        echo "\r\n";
+        echo PHP_EOL;
         print_r($variavel);
         if ($stop) {
-            die();
+            exit;
         }
     }
 }
-function tempo_execucao()
+
+function tempo_execucao(): string
 {
-    $inicio = $_SERVER['REQUEST_TIME'];
+    $inicio = $_SERVER['REQUEST_TIME_FLOAT'] ?? $_SERVER['REQUEST_TIME'];
     $fim = microtime(true);
     $total = $fim - $inicio;
     return 'Tempo de Execução: ' . number_format($total, 5) . ' ms';
 }
+
